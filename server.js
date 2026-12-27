@@ -26,6 +26,9 @@ async function hasFfmpeg() {
 }
 
 app.get("/api/health", async (_req, res) => {
+  app.get("/", (_req, res) => {
+  res.json({ status: "KHMER STORY AI Backend running", health: "/api/health" });
+});
   const ffmpeg = await hasFfmpeg();
   res.json({
     ok: true,
